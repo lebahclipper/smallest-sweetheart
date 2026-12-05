@@ -35,12 +35,14 @@ def solve(c):
                 and any(ch.isalpha() for ch in w) and len(w) > best):
             best = len(w); echo = w
     tail = 'tell me more about the ' + echo + '.' if echo else T[sum(map(ord, msg)) % len(T)]
-    rep = name + ', ' + mw + '! ' + (' and '.join(rec) + '? ' if rec else '') + tail
+    head = name + ', ' + mw + '! '
+    seg = ', '.join(rec) + '? ' if rec else ''
+    rep = head + seg + tail
     if len(rep) > 400:
-        rep = name + ', ' + mw + '! ' + (' and '.join(rec) + '?' if rec else '')
+        rep = head + seg
     if last is not None and [w.lower() for w in ws(rep)] == [w.lower() for w in ws(last)]:
-        rep += ' once more.'
-    return {'reply': rep, 'remember': ['met ' + n for n in mn[:10]]}
+        rep = rep + ' once more.' if len(rep) <= 389 else head + T[(sum(map(ord, msg)) + 1) % len(T)]
+    return {'reply': rep[:400], 'remember': ['met ' + n for n in mn[:10]]}
 
 def cases():
     a = sys.argv[1:]
